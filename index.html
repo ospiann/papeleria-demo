@@ -1393,6 +1393,18 @@ const cerrarEditor = () => { $("modal").hidden = true; ed = null; };
 $("ed-cancelar").onclick = cerrarEditor;
 $("modal").addEventListener("mousedown", e => { if (e.target.id === "modal") cerrarEditor(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("modal").hidden) cerrarEditor(); });
+// En Venta, lo que se teclee fuera de un campo de texto va directo al buscador: tras cobrar, tras elegir algo con el ratón
+// o al volver de otra ventana ya no se pierden las letras. No actúa con atajos (Ctrl/Alt) ni con una ventana emergente abierta.
+const enVenta = () => $("venta").classList.contains("act") && $("modal").hidden && $("gd-modal").hidden && $("tk-modal").hidden;
+const escribible = el => el && (el.isContentEditable || el.tagName === "TEXTAREA" || (el.tagName === "INPUT" && !/^(button|submit|checkbox|radio|file|color|range)$/.test(el.type)));
+document.addEventListener("keydown", e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing || !enVenta() || escribible(document.activeElement)) return;
+  const q = $("q");
+  if (e.key.length === 1) {               // letra, número, espacio o signo
+    e.preventDefault(); q.focus(); q.setRangeText(e.key, q.value.length, q.value.length, "end"); q.dispatchEvent(new Event("input", {bubbles:true}));
+  } else if (e.key === "Backspace") { e.preventDefault(); q.focus(); }
+});
+addEventListener("focus", () => { if (enVenta() && !escribible(document.activeElement)) $("q").focus(); });
 $("ed-guardar").onclick = async () => {
   const items = ed.items.map(l => ({producto_id:l.producto_id, cantidad:num(l.cantidad), precio:num(l.precio)}));
   if (!items.length) return $("ed-msg").textContent = "La venta debe tener al menos un artículo. Para quitarla por completo usa «Anular».";
