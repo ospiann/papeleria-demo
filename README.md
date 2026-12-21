@@ -5,7 +5,7 @@
 **Sistema de punto de venta hecho a la medida para una papelería real en Tepic, Nayarit.**
 Funciona sin internet en la computadora de la tienda y se puede consultar desde el celular por la red local.
 
-### [▶ Abrir la demo](https://ospiann.github.io/papeleria-demo/)
+### [▶ Abrir la demo](https://TU-USUARIO.github.io/papeleria-demo/)
 
 *La demo corre completa en el navegador, también en iPhone y Android. No necesita servidor ni cuenta.*
 
@@ -81,7 +81,7 @@ Nació de una necesidad concreta: cobrar rápido en mostrador, con cientos de ar
 
 ## Probar la demo
 
-1. Abre el [enlace de la demo](https://ospiann.github.io/papeleria-demo/).
+1. Abre el [enlace de la demo](https://TU-USUARIO.github.io/papeleria-demo/).
 2. En el celular puedes agregarla a la pantalla de inicio: en Safari, **Compartir → Añadir a pantalla de inicio**.
 3. Para volver a empezar con los datos de ejemplo, agrega `#reiniciar` al final de la dirección.
 
@@ -89,4 +89,4 @@ Exportar a Excel, respaldos, USB y PIN no están disponibles en la demo porque d
 
 ---
 
-<div align="center"><sub>Desarrollado por <a href="https://github.com/ospiann">Oscar Ramírez</a></sub></div>
+<div align="center"><sub>Desarrollado por <a href="https://github.com/TU-USUARIO">TU NOMBRE</a></sub></div>
