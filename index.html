@@ -742,6 +742,7 @@ document.addEventListener("click", e => { const a = e.target.closest && e.target
   .kpi-pop div:last-child{border-bottom:0}
   .kpi-pop span{color:var(--mut)}
   /* celular: las tablas anchas se acomodan en renglones para que nada quede fuera de la pantalla */
+  @media(min-width:701px){#tabla-art :is([data-f=variante],[data-f=alias])::placeholder{color:transparent}}   /* en la computadora ya lo dice el encabezado */
   @media(max-width:700px){
     main{padding:14px 8px}
     .card{padding:12px}
@@ -760,6 +761,7 @@ document.addEventListener("click", e => { const a = e.target.closest && e.target
     #carrito td:nth-child(3)::before,#ed-lineas td:nth-child(3)::before{content:"$ ";color:var(--mut)}
     #r-ventas tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:10px 0;border-top:1px solid var(--line)}
     #r-ventas td{display:block;border:0;padding:0}
+    #r-ventas td:nth-child(1) br{display:none}    /* fecha, hora y forma de pago en un renglón */
     #r-ventas td:nth-child(2){grid-area:2/1/3/3}
     #r-ventas td:nth-child(3){grid-area:1/2}
     #r-ventas td:nth-child(4){grid-area:3/1/4/3;text-align:right}
@@ -1490,12 +1492,12 @@ function renderArticulos() {
   const rows = productos.filter(p => !toks.length || coincideArt(p, toks));
   statsArt(rows.length);
   $("tabla-art").innerHTML = rows.map(p => `<tr data-id="${p.id}" class="${p.precio==null?"sp":""} ${p.esencial?"ese":""}">
-    <td><input data-f="base" value="${esc(p.base)}"></td><td><input data-f="variante" value="${esc(p.variante)}"></td>
+    <td><input data-f="base" value="${esc(p.base)}"></td><td><input data-f="variante" value="${esc(p.variante)}" placeholder="variante"></td>
     <td><input data-f="categoria" list="cats" value="${esc(p.categoria)}"></td>
     <td><input data-f="precio" inputmode="decimal" value="${p.precio ?? ""}" placeholder="$"></td>
     <td style="text-align:center"><input type="checkbox" data-f="precio_variable" style="width:auto" ${p.precio_variable?"checked":""}></td>
     <td style="text-align:center"><input type="checkbox" data-f="esencial" style="width:auto" title="Esencial: sale primero en la búsqueda" ${p.esencial?"checked":""}></td>
-    <td><input data-f="alias" value="${esc(p.alias)}"></td><td><button class="btn peli" data-del="1" title="Eliminar">✕</button></td></tr>`).join("") ||
+    <td><input data-f="alias" value="${esc(p.alias)}" placeholder="alias"></td><td><button class="btn peli" data-del="1" title="Eliminar">✕</button></td></tr>`).join("") ||
     '<tr><td colspan="8" class="vacio">Sin artículos. Importa tu Excel o agrega uno arriba.</td></tr>';
 }
 let tArt; $("filtro").oninput = () => { clearTimeout(tArt); tArt = setTimeout(renderArticulos, 120); };
@@ -1661,7 +1663,7 @@ $("r-dias").addEventListener("click", e => {
   $("r-volver").textContent = "← " + $("rep-titulo").textContent; ponerRango(i < de ? de : i, f > a ? a : f, [de, a]);
 });
 $("r-volver").onclick = () => volverA && ponerRango(...volverA);
-const filaVenta = v => `<tr><td class="peque">${corto(v.dia)}<br>${v.hora}<br>${esc(v.metodo_pago)}</td>
+const filaVenta = v => `<tr><td class="peque">${corto(v.dia)}<br> ${v.hora}<br> ${esc(v.metodo_pago)}</td>
     <td>${v.items.map(i => `${cantTxt(i.cantidad)}× ${esc(i.nombre)} <span class="peque">(${money(i.precio_unitario)})</span>`).join("<br>")}${v.nota ? `<div class="peque">* ${esc(v.nota)}</div>` : ""}${v.pendiente > 0 ? (v.pagado ? `<div class="peque">✓ pagado el ${corto(v.pagado.slice(0, 10))}</div>` : `<div class="peque"><b style="color:var(--rojo)">* pendiente ${money(v.pendiente)}</b></div>`) : ""}</td>
     <td class="n"><b>${money(v.total)}</b>${v.descuento > 0 ? `<div class="peque">desc. −${money(v.descuento)}</div>` : ""}</td><td style="white-space:nowrap"><button class="btn" data-editar="${v.id}" title="Editar esta venta">✎</button> <button class="btn" data-ticket="${v.id}" title="Ticket digital">${ICO_TK}</button> <button class="btn peli" data-anular="${v.id}" title="Anular venta completa">✕</button></td></tr>`;
 function pintarVentas() {
